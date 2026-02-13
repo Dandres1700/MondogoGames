@@ -1,0 +1,66 @@
+{% extends "games/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'games/css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'games/css/matrix.css' %}">
+
+<div class="jp-matrix" id="matrix-bg">
+    {% for i in range %}
+        <span>ア</span>
+    {% endfor %}
+</div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>Categorías</h2>
+            <ul>
+                <li>Acción</li>
+                <li>Aventura</li>
+                <li>Estrategia</li>
+                <li>Multijugador</li>
+                <li>Carreras</li>
+                <li>Indie</li>
+            </ul>
+
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Cerrar Sesión
+                </button>
+            </form>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <div class="topbar">
+                <h1>Hola, {{ request.user.username }}</h1>
+                <input type="text" placeholder="Buscar juegos..." class="search">
+            </div>
+
+            <div class="cards">
+                {% for juego in juegos %}
+                <div class="card">
+                    <img src="{% static juego.imagen %}" alt="">
+                    <h3>{{ juego.nombre }}</h3>
+                    <span>{{ juego.categoria }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- FOOTER AÑADIDO -->
+<footer class="site-footer">
+    <p>© 2026 MondongoGames. Todos los derechos reservados.</p>
+</footer>
+
+{% endblock %}

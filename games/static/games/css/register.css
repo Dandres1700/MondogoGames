@@ -1,0 +1,270 @@
+/* ================= RESET BASICO ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', monospace;
+}
+
+body{
+    background:#050010;
+    overflow-x:hidden;
+    animation:registerFade 0.7s ease;
+}
+
+/* Animación distinta al login */
+@keyframes registerFade{
+    from{
+        opacity:0;
+        transform:translateX(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* ================= HERO (NO QUITA TU IMAGEN) ================= */
+.hero{
+    min-height:100vh;
+    width:100%;
+    background:
+        linear-gradient(135deg,rgba(10,0,40,0.85),rgba(20,0,60,0.8),rgba(0,0,0,0.9)),
+        url("/static/games/img/hero-bg.png") no-repeat center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Partículas si las usas */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("/static/games/img/particles.png") repeat;
+    opacity:0.05;
+    animation:particlesMove 40s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes particlesMove{
+    from{background-position:0 0}
+    to{background-position:1200px 1200px}
+}
+
+/* ================= AUTH BOX ================= */
+.auth-box{
+    width:900px;
+    min-height:560px;
+    display:flex;
+    border-radius:25px;
+    background:rgba(15,10,35,0.65);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(0,255,255,0.2);
+    box-shadow:
+        0 0 40px rgba(0,255,255,0.4),
+        0 0 80px rgba(255,0,255,0.2);
+    overflow:hidden;
+    position:relative;
+    animation:slideLeft 0.7s ease;
+}
+
+@keyframes slideLeft{
+    from{
+        transform:translateX(50px);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+/* Borde neon animado */
+.auth-box::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    border:1px solid transparent;
+    background:linear-gradient(90deg,#00f0ff,#ff00ff,#00f0ff);
+    background-size:300% 300%;
+    animation:neonBorder 6s linear infinite;
+    mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    pointer-events:none;
+}
+
+@keyframes neonBorder{
+    0%{background-position:0% 50%;}
+    100%{background-position:300% 50%;}
+}
+
+/* ================= LEFT PANEL ================= */
+.left-panel{
+    width:40%;
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.left-panel h2{
+    font-size:28px;
+    margin-bottom:20px;
+    color:#00f0ff;
+    animation:glitch 2.5s infinite;
+}
+
+@keyframes glitch{
+    0%{text-shadow:2px 0 #ff00ff,-2px 0 #00f0ff;}
+    25%{text-shadow:-2px -2px #ff00ff,2px 2px #00f0ff;}
+    50%{text-shadow:2px 2px #ff00ff,-2px -2px #00f0ff;}
+    75%{text-shadow:-2px 2px #ff00ff,2px -2px #00f0ff;}
+    100%{text-shadow:2px 0 #ff00ff,-2px 0 #00f0ff;}
+}
+
+.ghost-btn{
+    padding:12px 28px;
+    border:1px solid #00f0ff;
+    border-radius:30px;
+    color:#00f0ff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.ghost-btn:hover{
+    box-shadow:0 0 20px #00f0ff;
+    transform:scale(1.05);
+}
+
+/* ================= RIGHT PANEL ================= */
+.right-panel{
+    width:60%;
+    padding:60px;
+    color:white;
+}
+
+.right-panel h2{
+    margin-bottom:30px;
+    color:#ff00ff;
+    text-shadow:0 0 20px #ff00ff;
+    animation:glitch 3s infinite;
+}
+
+/* ================= INPUTS ================= */
+.input-group input{
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    background:rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:10px;
+    color:white;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#00f0ff;
+    box-shadow:
+        0 0 10px #00f0ff,
+        0 0 20px rgba(0,255,255,0.5);
+}
+
+/* ================= BOTON PRINCIPAL ================= */
+.primary-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#00f0ff,#ff00ff);
+    background-size:200%;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.primary-btn:hover{
+    background-position:right;
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00f0ff;
+}
+
+/* ================= SOCIAL ================= */
+.social{
+    text-align:center;
+    margin-top:15px;
+}
+
+.social-icons{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.social-icons div{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #00f0ff;
+    color:#00f0ff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.social-icons div:hover{
+    background:#00f0ff;
+    color:#050010;
+    box-shadow:0 0 20px #00f0ff;
+}
+
+/* ================= LINEA FIJA DIVISORIA ================= */
+
+.auth-box {
+    position: relative;
+}
+
+/* Línea vertical fija */
+.auth-box::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    bottom: 10%;
+    left: 40%;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #00f0ff,
+        #ff00ff,
+        transparent
+    );
+    box-shadow:
+        0 0 10px #00f0ff,
+        0 0 20px #ff00ff;
+    pointer-events: none;
+}
+
+/* ================= FOOTER ================= */
+
+.site-footer{
+    width:100%;
+    text-align:center;
+    font-family:'Press Start 2P', monospace;
+    font-size:10px;
+    color:#00ffff;
+    background:rgba(10,0,20,0.7);
+    padding:10px;
+    text-shadow:0 0 5px #00ffff, 0 0 10px #ff00ff;
+    border-top:2px solid #ff00ff;
+}

@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mondongo Games | Registro</title>
+    <link rel="stylesheet" href="{% static 'games/css/register.css' %}">
+</head>
+<body>
+
+<div class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="auth-box">
+
+        <!-- PANEL IZQUIERDO -->
+        <div class="left-panel">
+            <h2>¡Únete a la batalla!</h2>
+            <p>¿Ya tienes cuenta?</p>
+            <a href="{% url 'login' %}" class="ghost-btn">Iniciar Sesión</a>
+        </div>
+
+        <!-- PANEL DERECHO -->
+        <div class="right-panel">
+            <h2>Registro</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Usuario" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Correo electrónico" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password1" placeholder="Contraseña" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password2" placeholder="Confirmar contraseña" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Registrarse
+                </button>
+
+                {% if messages %}
+                    <div class="error-box">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER-->
+<footer class="site-footer">
+    <p>© 2026 MondongoGames. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

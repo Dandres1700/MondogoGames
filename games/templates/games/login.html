@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mondongo Games | Login</title>
+    <link rel="stylesheet" href="{% static 'games/css/login.css' %}">
+</head>
+<body>
+
+<div class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="auth-box">
+
+        <!-- PANEL IZQUIERDO -->
+        <div class="left-panel">
+            <h2>¡Bienvenido Guerrero!</h2>
+            <p>¿Nuevo en Mondongo?</p>
+            <a href="{% url 'register' %}" class="ghost-btn">Registrarse</a>
+        </div>
+
+        <!-- PANEL DERECHO -->
+        <div class="right-panel">
+            <h2>Iniciar Sesión</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <p style="color:#ff4d4d; margin-bottom:15px;">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Usuario" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Correo" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Contraseña" required>
+                </div>
+
+                <a href="{% url 'password_reset' %}" target="_blank" class="forgot">
+                    ¿Olvidaste tu contraseña?
+                </a>
+
+                <button type="submit" class="primary-btn">
+                    Iniciar Sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER AGREGADO  -->
+<footer class="site-footer">
+    <p>© 2026 MondongoGames. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
